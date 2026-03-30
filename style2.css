@@ -1,0 +1,85 @@
+body {
+transition: 0.5s;
+font-family: Arial, sans-serif;
+}
+
+/* Sections */
+.section {
+padding: 100px 0;
+}
+
+/* Background Gradient */
+.home-section {
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+color: white;
+background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Navbar */
+.navbar {
+background: rgba(0,0,0,0.6);
+backdrop-filter: blur(10px);
+}
+
+/* Animations */
+.animate {
+opacity: 0;
+transform: translateY(30px);
+animation: fadeUp 1s forwards;
+}
+
+.delay { animation-delay: 0.5s; }
+.delay2 { animation-delay: 1s; }
+
+@keyframes fadeUp {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Skills */
+.skill-box {
+padding: 20px;
+background: #0dcaf0;
+margin: 10px;
+border-radius: 10px;
+color: white;
+transition: 0.3s;
+}
+
+.skill-box:hover {
+transform: scale(1.1);
+background: #0aa2c0;
+}
+
+/* Projects */
+.project-card {
+transition: 0.4s;
+}
+
+.project-card:hover {
+transform: translateY(-10px) scale(1.05);
+}
+
+/* Dark Mode */
+.dark {
+background: #121212;
+color: white;
+}
+
+.dark .navbar {
+background: rgba(255,255,255,0.1);
+}
+
+.dark .home-section {
+background: linear-gradient(135deg, #000000, #434343);
+}
+
+.dark .bg-light {
+background: #1e1e1e !important;
+color: white !important;
+}

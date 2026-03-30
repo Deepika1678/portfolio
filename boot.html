@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Animated Student Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* PAGE LOAD ANIMATION */
+body{
+background-image:url("./—Pngtree—soft\ pastel\ floral\ design\ light_16257054\ \(1\).jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+animation:fadePage 1.5s ease;
+}
+
+@keyframes fadePage{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+/* TRANSPARENT SECTIONS */
+section{
+background:rgba(0,0,0,0.6);
+padding:80px 0;
+}
+
+/* HERO SECTION */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+text-align:center;
+}
+
+/* NAVBAR HOVER ANIMATION */
+.nav-link{
+position:relative;
+}
+
+.nav-link::after{
+content:'';
+position:absolute;
+width:0%;
+height:2px;
+background:#0d6efd;
+left:0;
+bottom:0;
+transition:0.4s;
+}
+
+.nav-link:hover::after{
+width:100%;
+}
+
+/* SKILL BOX */
+.skill-box{
+padding:25px;
+border-radius:10px;
+background:rgba(255,255,255,0.2);
+transition:0.4s;
+cursor:pointer;
+}
+
+.skill-box:hover{
+transform:scale(1.1);
+background:#0d6efd;
+box-shadow:0 0 20px #0d6efd;
+}
+
+/* PROJECT CARD */
+.card{
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.03);
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* BUTTON RIPPLE EFFECT */
+.btn{
+position:relative;
+overflow:hidden;
+}
+
+.btn:after{
+content:"";
+position:absolute;
+width:0;
+height:0;
+background:rgba(255,255,255,0.4);
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+transition:0.6s;
+}
+
+.btn:active:after{
+width:200px;
+height:200px;
+}
+
+/* SCROLL ANIMATION */
+.hidden{
+opacity:0;
+transform:translateY(40px);
+transition:all 1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+/* GRADIENT ANIMATION OVERLAY */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(270deg,#4facfe,#00f2fe,#6a11cb,#2575fc);
+background-size:600% 600%;
+animation:gradientMove 10s ease infinite;
+z-index:-1;
+opacity:0.3;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* TYPING TEXT */
+.typing{
+border-right:3px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 4s steps(30,end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing{
+from{width:0;}
+to{width:100%;}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+/* FLOATING EFFECT */
+.floating{
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+/* SKILL PROGRESS */
+.progress{
+height:10px;
+}
+
+.progress-bar{
+animation:loadSkill 2s ease-in-out forwards;
+}
+
+@keyframes loadSkill{
+from{width:0;}
+}
+
+/* PROJECT IMAGE ZOOM */
+.project-img{
+overflow:hidden;
+}
+
+.project-img img{
+transition:0.5s;
+}
+
+.project-img:hover img{
+transform:scale(1.2);
+}
+
+/* BUTTON PULSE */
+.btn-primary{
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(13,110,253,0.7);}
+70%{box-shadow:0 0 0 20px rgba(13,110,253,0);}
+100%{box-shadow:0 0 0 0 rgba(13,110,253,0);}
+}
+
+/* CURSOR GLOW */
+.cursor-glow{
+position:fixed;
+width:20px;
+height:20px;
+background:#0d6efd;
+border-radius:50%;
+pointer-events:none;
+box-shadow:0 0 20px #0d6efd,0 0 40px #0d6efd;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">MyPortfolio</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#home">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#skills">Skills</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#projects">Projects</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#contact">Contact</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- HOME -->
+<section class="hero hidden" id="home">
+
+<div class="container">
+
+<h1 class="display-4">Hello, I'm Deepika</h1>
+
+<p class="lead">B.Tech Student Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum veritatis nulla veniam! Impedit iusto sit quia rerum quo tenetur dolorem nobis pariatur adipisci magni, debitis nihil molestiae sequi architecto. Quae?</p>
+
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="hidden" id="about">
+
+<div class="container text-center">
+
+<h2>About Me</h2>
+
+<p>
+I am a B.Tech student with a strong interest in web development and programming. I have basic knowledge of HTML, CSS, and Bootstrap, and I enjoy building responsive and interactive websites. I like exploring new technologies and continuously improving my technical skills. Through my projects and learning, I aim to grow as a developer and build useful applications.
+</p>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="hidden" id="skills">
+
+<div class="container text-center">
+
+<h2 class="mb-4">My Skills</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="skill-box">HTML</div>
+</div>
+
+<div class="col-md-3">
+<div class="skill-box">CSS</div>
+</div>
+
+<div class="col-md-3">
+<div class="skill-box">Bootstrap</div>
+</div>
+
+<div class="col-md-3">
+<div class="skill-box">JavaScript</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+<section class="hidden" id="projects">
+
+<div class="container text-center">
+
+<h2 class="mb-4">Projects</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h5>Portfolio Website</h5>
+
+<p>Personal portfolio built using HTML and CSS.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h5>Landing Page</h5>
+
+<p>Responsive landing page using Bootstrap.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h5>Student System</h5>
+
+<p>Simple student management project.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="hidden" id="contact">
+
+<div class="container text-center">
+
+<h2>Contact Me</h2>
+
+<form class="col-md-6 mx-auto">
+
+<input type="text" class="form-control mb-3" placeholder="Your Name">
+
+<input type="email" class="form-control mb-3" placeholder="Email">
+
+<textarea class="form-control mb-3" placeholder="Message"></textarea>
+
+<button class="btn btn-primary">Send Message</button>
+
+</form>
+
+<!-- </div>
+<h1 class="display-4 typing">Hello, I'm Deepika</h1>
+
+<p class="lead floating">B.Tech Student | Web Developer</p>
+<h1 class="display-4 typing">Hello, I'm Deepika</h1>
+
+<p class="lead floating">B.Tech Student | Web Developer</p>
+<div class="mb-3">
+<p>HTML</p>
+<div class="progress">
+<div class="progress-bar bg-primary" style="width:90%"></div>
+</div>
+</div>
+
+<div class="mb-3">
+<p>CSS</p>
+<div class="progress">
+<div class="progress-bar bg-success" style="width:85%"></div>
+</div>
+</div>
+
+<div class="mb-3">
+<p>Bootstrap</p>
+<div class="progress">
+<div class="progress-bar bg-info" style="width:80%"></div>
+</div>
+</div> -->
+
+<!-- <div class="mb-3">
+<p>JavaScript</p>
+<div class="progress">
+<div class="progress-bar bg-warning" style="width:70%"></div>
+</div>
+</div>
+<div class="card">
+<div class="project-img">
+<img src="https://via.placeholder.com/300" class="img-fluid">
+</div>
+<div class="card-body">
+<h5>Project Name</h5>
+<p>Project description</p>
+</div>
+</div> -->
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+<!-- 
+<p>© 2026 My Portfolio</p> -->
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach((entry)=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+const hiddenElements=document.querySelectorAll(".hidden");
+
+hiddenElements.forEach((el)=>observer.observe(el));
+
+</script>
+<div class="cursor-glow"></div>
+
+<script>
+
+const cursor = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove",(e)=>{
+cursor.style.top = e.clientY + "px";
+cursor.style.left = e.clientX + "px";
+});
+
+</script>
+</body>
+</html>
